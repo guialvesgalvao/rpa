@@ -129,7 +129,7 @@ A lista filtra por **Meus pedidos** (criados ou assumidos), **Em aberto** e, par
 Na lista de pedidos da aba OP, cada produto marcado tem o botão **Pré-preencher OP**. Ele abre um formulário com os campos que antes saíam sempre em branco no PDF:
 
 - **Data entrega de produção**;
-- **Descrição do Processo:** para cada um dos 3 passos (Off-Set, Acoplagem e Corte e Vinco), Sim/Não, Quantidade, Responsável e Data (o Visto continua para o papel);
+- **Descrição do Processo:** para cada um dos 4 passos (Folhas Acerto, Off-Set, Acoplagem e Corte e Vinco), Máquina, Quantidade, Responsável e Data; campos não informados saem em branco no PDF, sem marcações de Sim/Não (o Visto continua para o papel);
 - **Observação:** até 400 caracteres e 4 linhas; as quebras a mais viram espaço, para a OP continuar em 1 página. Já vem com as **Observações do pedido de venda** (as do Bling, não as internas), a mesma em todos os produtos do pedido, e vai na OP mesmo sem abrir o formulário; dá para editar ou apagar. Se a do pedido passa do limite, vem cortada, com um aviso no formulário.
 
 Ao clicar em **Gerar OPs**, um diálogo lista, agrupado por pedido, cada produto e a arte escolhida (`→ sem arte` quando não houver); só **Gerar OPs** no diálogo gera, **Cancelar** ou Esc não gera nada.

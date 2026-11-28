@@ -320,7 +320,7 @@ describe('montarOrdem', () => {
         dataEntrega: '2026-11-20',
         processo: [
           {
-            aplica: 'sim',
+            maquina: 'Favorit',
             quantidade: '1000',
             responsavel: 'Operador Ficticio',
             data: '2026-11-03',
@@ -333,7 +333,7 @@ describe('montarOrdem', () => {
     expect(ordem.dataEntrega).toEqual(new Date(2026, 10, 20));
     expect(ordem.processo).toEqual([
       {
-        aplica: 'sim',
+        maquina: 'Favorit',
         quantidade: '1000',
         responsavel: 'Operador Ficticio',
         data: new Date(2026, 10, 3),

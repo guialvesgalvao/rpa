@@ -1,7 +1,7 @@
 import type { ImagemOp, LinhaProcessoDaOp, OrdemProducao } from './tipos.js';
 
-/** Passos fixos da tabela "Descrição do Processo", nesta ordem (ADR 0016). */
-export const PASSOS_PROCESSO = ['Off-Set', 'Acoplagem', 'Corte e Vinco'] as const;
+/** Passos da tabela "Descrição do Processo", compartilhados pelo PDF e pelo formulário. */
+export const PASSOS_PROCESSO = ['Folhas Acerto', 'Off-Set', 'Acoplagem', 'Corte e Vinco'] as const;
 
 /** Altura mínima da caixa de Observação; a imagem da arte tem o dobro. */
 const ALTURA_OBSERVACAO_MM = 22;
@@ -69,7 +69,7 @@ table { width: 100%; border-collapse: collapse; }
 .processo th, .processo td { border: 1px solid #999; padding: 1mm 1.5mm; height: 6.5mm; }
 .processo th { background: #e6e6e6; font-size: 8.5pt; }
 .processo td { font-size: 9pt; }
-.processo .marca { text-align: center; width: 9mm; }
+.processo .maquina { width: 18mm; }
 .processo .passo { font-weight: bold; width: 34mm; }
 .processo .data { text-align: center; width: 30mm; }
 .processo .qtde { width: 22mm; }
@@ -165,12 +165,10 @@ function blocoFormato({ formato }: OrdemProducao): string {
 
 const DATA_PROCESSO_EM_BRANCO = '____/____/______';
 
-const marca = (marcada: boolean): string => (marcada ? '(X)' : '( )');
-
 function linhaProcesso(passo: string, posicao: number, linha: LinhaProcessoDaOp = {}): string {
   return `<tr>
       <td class="passo">${posicao}) ${passo}</td>
-      <td class="marca">${marca(linha.aplica === 'sim')}</td><td class="marca">${marca(linha.aplica === 'nao')}</td>
+      <td class="maquina">${escaparHtml(linha.maquina ?? '')}</td>
       <td class="qtde">${escaparHtml(linha.quantidade ?? '')}</td><td class="responsavel">${escaparHtml(linha.responsavel ?? '')}</td>
       <td class="data">${linha.data ? formatarDataOp(linha.data) : DATA_PROCESSO_EM_BRANCO}</td>
       <td></td>
@@ -184,7 +182,7 @@ function blocoProcesso({ processo }: OrdemProducao): string {
   return `<section>
   <h2>Descrição do Processo</h2>
   <table class="processo">
-    <thead><tr><th></th><th class="marca">Sim</th><th class="marca">Não</th><th class="qtde">Quantidade</th><th class="responsavel">Responsável</th><th class="data">Data</th><th>Visto</th></tr></thead>
+    <thead><tr><th></th><th class="maquina">Máquina</th><th class="qtde">Quantidade</th><th class="responsavel">Responsável</th><th class="data">Data</th><th>Visto</th></tr></thead>
     <tbody>${linhas}</tbody>
   </table>
 </section>`;

@@ -37,7 +37,12 @@ describe('normalizarPreenchimento', () => {
     expect(
       normalizarPreenchimento({
         dataEntrega: '',
-        processo: PASSOS_PROCESSO.map(() => ({ quantidade: '  ', responsavel: '', data: '' })),
+        processo: PASSOS_PROCESSO.map(() => ({
+          maquina: ' ',
+          quantidade: '  ',
+          responsavel: '',
+          data: '',
+        })),
         observacao: ' \n ',
       }),
     ).toBeUndefined();
@@ -47,13 +52,13 @@ describe('normalizarPreenchimento', () => {
   it('tira espaços e campos vazios e devolve uma linha por passo', () => {
     const resultado = normalizarPreenchimento({
       dataEntrega: '2026-11-20',
-      processo: [{ aplica: 'sim', quantidade: ' 1000 ', responsavel: '', data: '' }],
+      processo: [{ maquina: ' Favorit ', quantidade: ' 1000 ', responsavel: '', data: '' }],
       observacao: '  Fundo e tampa juntos  ',
     });
     expect(resultado).toEqual({
       dataEntrega: '2026-11-20',
       processo: [
-        { aplica: 'sim', quantidade: '1000' },
+        { maquina: 'Favorit', quantidade: '1000' },
         ...PASSOS_PROCESSO.slice(1).map(() => ({})),
       ],
       observacao: 'Fundo e tampa juntos',

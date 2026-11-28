@@ -45,10 +45,7 @@ function linhaDoPasso(
   inicial?: LinhaProcessoPreenchida,
 ): LinhaTela {
   const tr = criar('tr');
-  const aplica = criar('select');
-  aplica.setAttribute('aria-label', `${passo}: Sim ou Não`);
-  aplica.append(new Option('—', ''), new Option('Sim', 'sim'), new Option('Não', 'nao'));
-  aplica.value = inicial?.aplica ?? '';
+  const maquina = campoTexto(inicial?.maquina, LIMITES_PREENCHIMENTO.maquina, `${passo}: máquina`);
   const quantidade = campoTexto(
     inicial?.quantidade,
     LIMITES_PREENCHIMENTO.quantidade,
@@ -60,7 +57,7 @@ function linhaDoPasso(
     `${passo}: responsável`,
   );
   const data = campoData(inicial?.data, `${passo}: data`);
-  const celulas = [aplica, quantidade, responsavel, data].map((controle) => {
+  const celulas = [maquina, quantidade, responsavel, data].map((controle) => {
     const td = criar('td');
     td.append(controle);
     return td;
@@ -69,13 +66,13 @@ function linhaDoPasso(
   return {
     tr,
     ler: () => ({
-      ...(aplica.value === 'sim' || aplica.value === 'nao' ? { aplica: aplica.value } : {}),
+      maquina: maquina.value,
       quantidade: quantidade.value,
       responsavel: responsavel.value,
       data: data.value,
     }),
     limpar() {
-      for (const el of [aplica, quantidade, responsavel, data]) el.value = '';
+      for (const el of [maquina, quantidade, responsavel, data]) el.value = '';
     },
   };
 }
@@ -99,7 +96,7 @@ export function montarPreenchimento(
   );
   const tabela = criar('table', 'op-preenchimento-processo');
   const cabecalho = criar('tr');
-  for (const rotulo of ['Passo', 'Sim/Não', 'Quantidade', 'Responsável', 'Data']) {
+  for (const rotulo of ['Passo', 'Máquina', 'Quantidade', 'Responsável', 'Data']) {
     cabecalho.append(criar('th', undefined, rotulo));
   }
   const thead = criar('thead');

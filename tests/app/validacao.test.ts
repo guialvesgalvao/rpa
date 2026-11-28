@@ -188,7 +188,7 @@ describe('validarItensOp', () => {
 
   it('aceita o pré-preenchimento e o devolve normalizado; vazio some', () => {
     const processo = Array.from({ length: PASSOS_PROCESSO.length }, () => ({}));
-    processo[0] = { aplica: 'sim', quantidade: ' 10 ', data: '2026-11-03' };
+    processo[0] = { maquina: ' Favorit ', quantidade: ' 10 ', data: '2026-11-03' };
     expect(
       validarItensOp([
         { numero: '9001', indice: 0, preenchimento: { dataEntrega: '2026-11-20', processo } },
@@ -200,7 +200,10 @@ describe('validarItensOp', () => {
         indice: 0,
         preenchimento: {
           dataEntrega: '2026-11-20',
-          processo: [{ aplica: 'sim', quantidade: '10', data: '2026-11-03' }, ...processo.slice(1)],
+          processo: [
+            { maquina: 'Favorit', quantidade: '10', data: '2026-11-03' },
+            ...processo.slice(1),
+          ],
         },
       },
       { numero: '9001', indice: 1 },
@@ -212,10 +215,16 @@ describe('validarItensOp', () => {
     for (const preenchimento of [
       { dataEntrega: '20/11/2026' },
       { dataEntrega: '2026-02-30' },
-      { processo: [{ aplica: 'sim' }] },
+      { processo: [{ maquina: 'Favorit' }] },
+      { processo: Array.from({ length: 3 }, () => ({})) },
       // A lista antiga de 7 passos não passa mais.
       { processo: Array.from({ length: 7 }, () => ({})) },
-      { processo: Array.from({ length: PASSOS_PROCESSO.length }, () => ({ aplica: 'talvez' })) },
+      { processo: Array.from({ length: PASSOS_PROCESSO.length }, () => ({ maquina: 123 })) },
+      {
+        processo: Array.from({ length: PASSOS_PROCESSO.length }, () => ({
+          maquina: 'M'.repeat(13),
+        })),
+      },
       {
         processo: Array.from({ length: PASSOS_PROCESSO.length }, () => ({
           responsavel: 'x'.repeat(29),

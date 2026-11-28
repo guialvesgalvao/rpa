@@ -73,13 +73,18 @@ describe('PDF da OP', () => {
       'Papel sintetico A',
       '500,00',
       'Descrição do Processo',
+      'Máquina',
+      '1) Folhas Acerto',
+      '2) Off-Set',
+      '3) Acoplagem',
+      '4) Corte e Vinco',
       'Fundo prime / colocar tampa e fundo juntos',
       ...PASSOS_PROCESSO,
     ]) {
       expect(pdf.texto).toContain(texto);
     }
-    // Sem arte, o bloco de arte (com "Máquina") não aparece.
-    expect(pdf.texto).not.toContain('Máquina');
+    expect(pdf.texto).not.toMatch(/\bSim\b|\bNão\b|\( \)|\(X\)/);
+    expect(pdf.texto.match(/Máquina/g)).toHaveLength(1);
     expect(pdf.imagens).toBe(0);
   });
 
@@ -90,7 +95,7 @@ describe('PDF da OP', () => {
     expect(pdf.paginas).toBe(1);
     expect(pdf.texto).toContain('Formato');
     expect(pdf.texto).toContain('Tampa e fundo juntos');
-    expect(pdf.texto.match(/Máquina/g)).toHaveLength(1);
+    expect(pdf.texto.match(/Máquina/g)).toHaveLength(2);
     expect(pdf.texto).toContain('Favorit');
     expect(pdf.texto).toContain('4x0');
     expect(pdf.imagens).toBe(1);
@@ -99,7 +104,7 @@ describe('PDF da OP', () => {
   it('pré-preenchida no limite dos campos, com arte: continua em 1 página', async () => {
     const arte = { imagem: { bytes: png, mime: 'image/png' }, maquinas: ['Favorit'], cor: '4x0' };
     const processo = PASSOS_PROCESSO.map(() => ({
-      aplica: 'sim' as const,
+      maquina: 'M'.repeat(LIMITES_PREENCHIMENTO.maquina),
       quantidade: '9'.repeat(LIMITES_PREENCHIMENTO.quantidade),
       responsavel: 'M'.repeat(LIMITES_PREENCHIMENTO.responsavel),
       data: new Date(2026, 10, 3),

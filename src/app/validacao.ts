@@ -154,7 +154,7 @@ export function validarNumerosOp(input: unknown): string[] {
 const dataIsoSchema = z.string().refine(dataIsoValida);
 
 const linhaProcessoSchema = z.object({
-  aplica: z.enum(['sim', 'nao']).optional(),
+  maquina: z.string().max(LIMITES_PREENCHIMENTO.maquina).optional(),
   quantidade: z.string().max(LIMITES_PREENCHIMENTO.quantidade).optional(),
   responsavel: z.string().max(LIMITES_PREENCHIMENTO.responsavel).optional(),
   data: z.union([z.literal(''), dataIsoSchema]).optional(),

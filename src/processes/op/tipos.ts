@@ -12,12 +12,9 @@ export type ItemDaOp = { descricao: string; codigo: string; unidade: string; qua
 
 export type InsumoDaOp = { nome: string; unidade: string; quantidadePorUnidade: number };
 
-/** Marca nas colunas Sim/Não da "Descrição do Processo". */
-export type MarcaProcesso = 'sim' | 'nao';
-
 /** Linha da "Descrição do Processo"; campo ausente sai em branco para preencher à mão. */
 export type LinhaProcessoDaOp = {
-  aplica?: MarcaProcesso;
+  maquina?: string;
   quantidade?: string;
   responsavel?: string;
   data?: Date;

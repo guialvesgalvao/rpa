@@ -1,12 +1,11 @@
 import { PASSOS_PROCESSO } from './template.js';
-import type { MarcaProcesso } from './tipos.js';
 
 /** Data no formato do `<input type="date">`: `AAAA-MM-DD`. */
 export type DataIso = string;
 
 /** Uma linha da "Descrição do Processo" preenchida na tela. O Visto fica para o papel. */
 export type LinhaProcessoPreenchida = {
-  aplica?: MarcaProcesso;
+  maquina?: string;
   quantidade?: string;
   responsavel?: string;
   data?: DataIso;
@@ -24,6 +23,7 @@ export type PreenchimentoOp = {
 
 /** Tetos que mantêm a OP em uma página A4 (ver o teste do PDF). */
 export const LIMITES_PREENCHIMENTO = {
+  maquina: 12,
   quantidade: 12,
   responsavel: 28,
   observacao: 400,
@@ -70,11 +70,12 @@ export function limitarLinhas(valor: string, max: number): string {
 }
 
 function normalizarLinha(linha: LinhaProcessoPreenchida | undefined): LinhaProcessoPreenchida {
+  const maquina = texto(linha?.maquina);
   const quantidade = texto(linha?.quantidade);
   const responsavel = texto(linha?.responsavel);
   const data = texto(linha?.data);
   return {
-    ...(linha?.aplica ? { aplica: linha.aplica } : {}),
+    ...(maquina ? { maquina } : {}),
     ...(quantidade ? { quantidade } : {}),
     ...(responsavel ? { responsavel } : {}),
     ...(data ? { data } : {}),
